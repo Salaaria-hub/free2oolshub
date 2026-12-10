@@ -36,73 +36,88 @@
   </script>
   <!-- Placeholder for AdSense script (uncomment after approval) -->
   <!-- <script data-ad-client="ca-pub-xxxxxxxxxxxx" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script> -->
+  <link href="https://api.fontshare.com/v2/css?f[]=ranade@400,500,600&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=gambarino@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
+/* Hallmark · shape: kept · genre: atmospheric · theme: Bloom (deal 3/3, seed freetoolshub-free-client-side-browser-c087·7a15503a·2026-12-10·r0) · redesign: restyle
+ * hero: kept · nav: kept · footer: kept · imagery: none · signature: daylight working-grid workbench with warm terracotta rubber controls
+ * axes: light/grotesk-sans/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P_ H_ E_ S_ R_ V_ · weakest: S, kept existing SPA layout while elevating surfaces to Bloom paper/grid */
+@import url("./tokens.css");
+@import url("./base.css");
+
     :root{
-      --primary:#6366f1;
-      --primary-dark:#4f46e5;
-      --bg:#f9fafb;
-      --card:#ffffff;
-      --text:#1f2937;
-      --muted:#6b7280;
-      --border:#e5e7eb;
-      --accent:#10b981;
+      --primary:var(--color-accent);
+      --primary-dark:var(--rubber-lo);
+      --bg:var(--color-paper);
+      --card:var(--color-sheet);
+      --text:var(--color-ink);
+      --muted:var(--color-muted);
+      --border:var(--color-rule);
+      --accent:var(--color-accent);
     }
-    *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-    header{position:sticky;top:0;background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.05);z-index:10;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:.5rem 1.5rem}
-    .logo{font-size:1.4rem;font-weight:700;padding:.5rem 0;display:inline-block}
-    nav{display:flex;flex-wrap:wrap;gap:.25rem}
-    nav a{color:var(--text);text-decoration:none;padding:.5rem .9rem;border-radius:8px;font-weight:500}
-    nav a:hover{background:var(--bg)}
-    nav a.active{background:var(--primary);color:#fff}
-    .hero{background:linear-gradient(135deg,var(--primary),#8b5cf6);color:#fff;padding:3rem 1rem;text-align:center}
-    .hero h1{font-size:2.3rem;margin-bottom:.5rem}
-    .hero p{font-size:1.15rem;max-width:700px;margin:auto;opacity:.95}
-    .toggle-sidebar{display:none;background:var(--primary);color:#fff;border:none;border-radius:8px;padding:.5rem 1rem;margin:1rem 1rem 0;cursor:pointer;font-weight:600}
-    .container{display:flex;max-width:1200px;margin:auto;padding:1rem;gap:1.25rem}
+    html,body{overflow-x:clip}
+    body{font-family:var(--font-body);background:var(--color-paper);color:var(--color-ink);line-height:1.6}
+    header{position:sticky;top:0;background:color-mix(in oklab,var(--color-sheet) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--color-rule);z-index:10;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:.65rem var(--space-lg)}
+    .logo{font-family:var(--font-display);font-size:1.35rem;font-weight:var(--display-weight);letter-spacing:var(--tracking-display);color:var(--color-ink);padding:.35rem 0;display:inline-block}
+    nav{display:flex;flex-wrap:wrap;gap:.35rem}
+    nav a{color:var(--color-ink-2);text-decoration:none;padding:.45rem .9rem;border-radius:var(--radius-pill);font-weight:500;font-size:.95rem;transition:background-color .15s ease,color .15s ease}
+    nav a:hover{background:var(--color-paper-2);color:var(--color-ink)}
+    nav a.active{background:var(--color-accent);color:var(--color-accent-ink);box-shadow:0 4px 12px -4px var(--shade-3)}
+    .hero{background-color:var(--color-sheet);background-image:radial-gradient(circle at 82% 18%,var(--color-accent-soft),transparent 46%),linear-gradient(to right,var(--grid-beat) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-row) 1px,transparent 1px);background-size:100% 100%,40px 100%,100% 16px;border-bottom:1px solid var(--color-rule);color:var(--color-ink);padding:3.25rem 1.25rem;text-align:center}
+    .hero h1{font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--tracking-display);font-size:clamp(2rem,4vw,2.75rem);line-height:1.08;margin:0 auto .65rem;color:var(--color-ink);overflow-wrap:break-word;min-width:0}
+    .hero p{font-size:1.1rem;max-width:680px;margin:auto;color:var(--color-ink-2)}
+    .toggle-sidebar{display:none;background:var(--color-accent);color:var(--color-accent-ink);border:none;border-radius:var(--radius-pill);padding:.55rem 1.1rem;margin:var(--space-md) var(--space-md) 0;cursor:pointer;font-weight:500;box-shadow:0 4px 10px -3px var(--shade-3)}
+    .container{display:flex;max-width:1200px;margin:auto;padding:var(--space-lg) var(--space-md);gap:var(--space-lg)}
     aside{width:260px;flex-shrink:0}
-    aside ul{list-style:none;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:.5rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+    aside ul{list-style:none;background:var(--color-sheet);border:1px solid var(--color-rule);border-radius:var(--radius-card);padding:.6rem;box-shadow:var(--shadow-card)}
     aside li{margin-bottom:.25rem}
-    aside a{display:block;padding:.6rem 1rem;color:var(--text);text-decoration:none;border-radius:8px;font-weight:500}
-    aside a:hover{background:var(--bg)}
-    aside a.active{background:var(--primary);color:#fff}
+    aside a{display:block;padding:.6rem var(--space-md);color:var(--color-ink-2);text-decoration:none;border-radius:var(--radius-inner);font-weight:500;transition:background-color .15s ease,color .15s ease}
+    aside a:hover{background:var(--color-paper-2);color:var(--color-ink)}
+    aside a.active{background:var(--color-accent);color:var(--color-accent-ink);box-shadow:0 4px 10px -4px var(--shade-3)}
     main{flex:1;min-width:0}
-    .tool-section{display:none;padding:1.5rem}
+    .tool-section{display:none;padding:1.75rem}
     .tool-section.active{display:block}
-    .tool-section h2{font-size:1.6rem;margin-bottom:.35rem}
-    .tool-section .lead{color:var(--muted);margin-bottom:1rem}
-    .tool-section h3{margin-top:1.4rem;margin-bottom:.5rem;font-size:1.15rem}
-    .tool-section ol,.tool-section ul{margin-left:1.25rem;margin-bottom:.75rem}
-    .tool-section details{border:1px solid var(--border);border-radius:8px;padding:.65rem .9rem;margin-bottom:.5rem;background:var(--bg)}
-    .tool-section summary{font-weight:600;cursor:pointer}
-    .tool-ui{margin:1rem 0;padding:1rem;background:var(--bg);border:1px solid var(--border);border-radius:10px}
-    .tool-ui label{display:block;margin-bottom:.75rem;font-weight:500}
-    .tool-ui input[type="checkbox"]{width:auto;margin-right:.4rem}
+    .tool-section h2{font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--tracking-display);font-size:1.7rem;line-height:1.1;margin-bottom:.4rem;color:var(--color-ink)}
+    .tool-section .lead{color:var(--color-muted);margin-bottom:1.1rem}
+    .tool-section h3{margin-top:var(--space-lg);margin-bottom:.5rem;font-size:1.15rem;font-weight:600;color:var(--color-ink)}
+    .tool-section ol,.tool-section ul{margin-left:1.25rem;margin-bottom:.85rem}
+    .tool-section details{border:1px solid var(--color-rule);border-radius:var(--radius-inner);padding:.7rem var(--space-md);margin-bottom:.55rem;background:var(--color-paper)}
+    .tool-section summary{font-weight:600;cursor:pointer;color:var(--color-ink)}
+    .tool-ui{margin:1.1rem 0;padding:1.2rem;background-color:var(--color-paper);background-image:linear-gradient(to right,var(--grid-16) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-row) 1px,transparent 1px);background-size:24px 100%,100% 16px;border:1px solid var(--color-rule);border-radius:var(--radius-inner)}
+    .tool-ui label{display:block;margin-bottom:.8rem;font-weight:500;color:var(--color-ink-2)}
+    .tool-ui input[type="checkbox"]{width:auto;margin-right:.45rem;accent-color:var(--color-accent)}
     .tool-ui button{margin-top:.5rem;margin-right:.5rem}
-    .result-box{margin-top:1rem;padding:.75rem 1rem;background:#ecfdf5;color:#065f46;border-radius:8px;border:1px solid #a7f3d0}
+    .result-box{margin-top:var(--space-md);padding:.85rem var(--space-md);background:var(--color-accent-soft);color:var(--color-ink);border-radius:var(--radius-inner);border:1px solid color-mix(in oklab,var(--color-accent) 30%,transparent)}
     .result-box:empty{display:none}
-    .result-box a{color:#047857;font-weight:600;display:inline-block;margin:.25rem 0}
+    .result-box a{color:var(--color-accent);font-weight:600;display:inline-block;margin:.25rem 0}
     .ad-placeholder{
-      background:#e5e7eb;
-      border:2px dashed #9ca3af;
+      background:var(--color-paper-2);
+      border:1px dashed var(--color-rule);
       text-align:center;
-      padding:2rem 1rem;
-      margin:1rem 0;
+      padding:var(--space-lg) var(--space-md);
+      margin:var(--space-md) 0;
       min-height:90px;
       font-style:italic;
-      color:#6b7280;
-      border-radius:8px;
+      color:var(--color-muted);
+      border-radius:var(--radius-inner);
     }
-    footer{background:var(--card);border-top:1px solid var(--border);padding:2rem 1.5rem;margin-top:2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem}
-    footer h4{margin-bottom:.5rem}
-    footer a{color:var(--primary);text-decoration:none}
+    footer{background:var(--color-sheet);border-top:1px solid var(--color-rule);padding:var(--space-xl) var(--space-lg);margin-top:var(--space-xl);display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--space-lg)}
+    footer h4{margin-bottom:.5rem;font-weight:600;color:var(--color-ink)}
+    footer a{color:var(--color-accent);text-decoration:none;text-underline-offset:0.2em}
     footer a:hover{text-decoration:underline}
-    .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin-bottom:1rem;box-shadow:0 1px 3px rgba(0,0,0,.05)}
-    button{background:var(--primary);color:#fff;border:none;border-radius:8px;padding:.6rem 1.1rem;cursor:pointer;font-size:.95rem;font-weight:500}
-    button:hover{background:var(--primary-dark)}
-    input,select,textarea{width:100%;padding:.55rem .75rem;border:1px solid var(--border);border-radius:8px;margin-top:.3rem;font-family:inherit;font-size:.95rem;background:#fff}
-    .stat-card{background:#ecfdf5;color:#065f46;padding:1rem;border-radius:8px;text-align:center;border:1px solid #a7f3d0}
-    .stat-card h4{font-size:2rem;margin-bottom:.3rem;color:var(--primary)}
+    .card{background:var(--color-sheet);border:1px solid var(--color-rule);border-radius:var(--radius-card);padding:1.35rem;margin-bottom:1.1rem;box-shadow:var(--shadow-card)}
+    button{background:radial-gradient(120% 110% at 50% 18%,var(--rubber-hi),var(--rubber) 48%,var(--rubber-lo));color:var(--color-accent-ink);border:none;border-radius:var(--radius-pill);padding:.62rem 1.25rem;cursor:pointer;font-family:var(--font-body);font-size:.95rem;font-weight:500;box-shadow:inset 0 1px 0.5px var(--hi),0 5px 10px -3px var(--shade-3);transition:transform .12s ease,box-shadow .12s ease}
+    button:hover{transform:translateY(-1px)}
+    button:active{transform:translateY(1px)}
+    input,select,textarea{width:100%;padding:.6rem .8rem;border:1px solid var(--color-rule);border-radius:var(--radius-inner);margin-top:.35rem;font-family:inherit;font-size:.95rem;background:var(--color-sheet);color:var(--color-ink)}
+    input[type="range"]{padding:.2rem 0;border:none;background:transparent;accent-color:var(--color-accent)}
+    .stat-box{background:var(--color-paper);color:var(--color-ink);padding:var(--space-md);border-radius:var(--radius-inner);text-align:center}
+    .stat-box h4{font-family:var(--font-code);font-variant-numeric:tabular-nums;font-size:1.85rem;margin-bottom:.25rem;color:var(--color-accent)}
+    button:disabled,input:disabled{opacity:.5;cursor:not-allowed}
+    :focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}}
     @media(max-width:900px){
       .container{flex-direction:column}
       aside{display:none;width:100%}
@@ -140,7 +155,7 @@
 </div>
 </noscript>
 <header>
-  <span class="logo">🛠️ FreeToolsHub</span>
+  <span class="logo" style="display:inline-flex;align-items:center;gap:.5rem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>FreeToolsHub</span>
   <nav>
     <a href="#compress-image" class="nav-link">Image Tools</a>
     <a href="#pdf-merge" class="nav-link">PDF Tools</a>
@@ -156,7 +171,7 @@
   <p>Compress, resize, convert, merge, generate QR codes, count words and create passwords — all without uploading a single byte.</p>
 </div>
 
-<button class="toggle-sidebar" onclick="toggleSidebar()">☰ Tools Menu</button>
+<button class="toggle-sidebar" onclick="toggleSidebar()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>Tools Menu</button>
 
 <div class="container">
   <aside id="sidebar">
@@ -378,11 +393,11 @@
         <label for="wc-text">Your text:</label>
         <textarea id="wc-text" rows="8" placeholder="Paste or type your text here..."></textarea>
         <div class="stat-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.5rem;margin-top:1rem">
-          <div class="stat-card"><h4 id="wc-words">0</h4>Words</div>
-          <div class="stat-card"><h4 id="wc-chars">0</h4>Characters</div>
-          <div class="stat-card"><h4 id="wc-sentences">0</h4>Sentences</div>
-          <div class="stat-card"><h4 id="wc-paras">0</h4>Paragraphs</div>
-          <div class="stat-card"><h4 id="wc-time">0 m</h4>Read Time</div>
+          <div class="stat-box"><h4 id="wc-words">0</h4>Words</div>
+          <div class="stat-box"><h4 id="wc-chars">0</h4>Characters</div>
+          <div class="stat-box"><h4 id="wc-sentences">0</h4>Sentences</div>
+          <div class="stat-box"><h4 id="wc-paras">0</h4>Paragraphs</div>
+          <div class="stat-box"><h4 id="wc-time">0 m</h4>Read Time</div>
         </div>
       </div>
       <h3>How to Use the Word Counter</h3>
@@ -446,8 +461,8 @@
   </main>
 </div>
 
-<section style="max-width:1200px;margin:2rem auto;padding:1.5rem;background:#fff;border:1px solid var(--border);border-radius:12px">
-  <h2 style="margin-bottom:1rem">📚 Latest Guides &amp; Tutorials</h2>
+<section style="max-width:1200px;margin:var(--space-xl) auto;padding:var(--space-lg);background:var(--color-sheet);border:1px solid var(--border);border-radius:var(--radius-card);box-shadow:var(--shadow-card)">
+  <h2 style="margin-bottom:var(--space-md);display:flex;align-items:center;gap:.5rem;font-family:var(--font-display);font-weight:var(--display-weight)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Latest Guides &amp; Tutorials</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem">
     <a href="blog/compress-images-without-losing-quality.html" style="padding:1rem;border:1px solid var(--border);border-radius:8px;text-decoration:none;color:var(--text);display:block">
       <h3 style="font-size:1.05rem;margin-bottom:.5rem;color:var(--primary)">How to Compress Images Without Losing Quality</h3>

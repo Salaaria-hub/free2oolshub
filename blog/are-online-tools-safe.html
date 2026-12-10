@@ -41,19 +41,15 @@
     }
   }
   </script>
-  <style>
-    :root{
-      --primary:#6366f1;
-      --primary-dark:#4f46e5;
-      --bg:#f9fafb;
-      --card:#ffffff;
-      --text:#1f2937;
-      --muted:#6b7280;
-      --border:#e5e7eb;
-      --accent:#10b981;
-    }
+    <link href="https://api.fontshare.com/v2/css?f[]=ranade@400,500,600&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=gambarino@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@import url("../tokens.css");
+@import url("../base.css");
+    :root{--primary:var(--color-accent);--primary-dark:var(--rubber-lo);--bg:var(--color-paper);--card:var(--color-sheet);--text:var(--color-ink);--muted:var(--color-muted);--border:var(--color-rule);--accent:var(--color-accent);}
     *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+    body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.7}
     header{background:var(--card);border-bottom:1px solid var(--border);padding:.85rem 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;position:sticky;top:0;z-index:10}
     .brand{font-size:1.2rem;font-weight:700;color:var(--text);text-decoration:none}
     .nav-links{display:flex;gap:1rem;align-items:center}
@@ -86,7 +82,7 @@
 </head>
 <body>
 <header>
-  <a href="../index.html" class="brand">🛠️ FreeToolsHub</a>
+  <a href="../index.html" class="brand"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;margin-right:6px"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>FreeToolsHub</a>
   <div class="nav-links">
     <a href="index.html">Blog</a>
     <a href="../index.html">← Back to Home</a>
